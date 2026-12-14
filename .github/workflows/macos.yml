@@ -1,0 +1,28 @@
+name: Package macOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install build dependencies
+        run: brew install cmake pkgconf sdl2-compat sdl2_ttf
+
+      - name: Configure and package
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target package
+
+      - name: Upload tar.gz
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: build/maze00-darwin-*.tar.gz
+          archive: false
+          if-no-files-found: error
