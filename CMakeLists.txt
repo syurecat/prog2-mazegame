@@ -25,3 +25,13 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(maze_game PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(maze00 PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+install(TARGETS maze00 RUNTIME DESTINATION ".")
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION ".")
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md" DESTINATION ".")
+
+string(TOLOWER "${CMAKE_SYSTEM_NAME}" package_os)
+set(CPACK_GENERATOR "TGZ")
+set(CPACK_PACKAGE_FILE_NAME "maze00-${package_os}-${CMAKE_SYSTEM_PROCESSOR}")
+set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY ON)
+include(CPack)
