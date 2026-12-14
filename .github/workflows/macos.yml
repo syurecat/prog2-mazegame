@@ -23,6 +23,6 @@ jobs:
       - name: Upload tar.gz
         uses: actions/upload-artifact@v7.0.2
         with:
-          path: build/maze00-darwin-*.tar.gz
+          path: build/prog2-maze_game-v*-darwin-*.tar.gz
           archive: false
           if-no-files-found: error
